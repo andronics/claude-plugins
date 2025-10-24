@@ -1,0 +1,33 @@
+{
+  "name": "@andronics/claude-plugin-typescript-pro",
+  "version": "1.0.0",
+  "description": "Comprehensive TypeScript development toolkit for Claude Code with specialised agents, commands, skills, and hooks covering the full development lifecycle",
+  "type": "module",
+  "author": {
+    "name": "Andronics Team"
+  },
+  "keywords": [
+    "claude-code",
+    "claude-code-plugin",
+    "typescript",
+    "ts",
+    "type-checking",
+    "build-tools",
+    "testing",
+    "code-review",
+    "migration",
+    "monorepo",
+    "tsconfig",
+    "development",
+    "productivity"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/andronics/claude-plugin-typescript-pro#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/andronics/claude-plugin-typescript-pro.git"
+  },
+  "bugs": {
+    "url": "https://github.com/andronics/claude-plugin-typescript-pro/issues"
+  }
+}
