@@ -4,6 +4,9 @@
 			"path": "."
 		},
 		{
+			"path": "../claude-plugin-adr"
+		},
+		{
 			"path": "../claude-plugin-css-pro"
 		},
 		{
