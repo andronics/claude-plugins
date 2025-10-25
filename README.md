@@ -45,28 +45,6 @@ claude-code plugin install andronics/claude-plugin-<plugin-name>
 2. Link the plugin to your Claude Code installation
 3. Restart Claude Code
 
-## Creating Your Own Plugins
-
-Interested in creating plugins for the Andronics marketplace? Check out the [Claude Code Plugin Documentation](https://docs.claude.com/en/docs/claude-code) to get started.
-
-## Contributing
-
-We welcome contributions! If you'd like to add a plugin to this marketplace:
-
-1. Ensure your plugin follows Claude Code plugin standards
-2. Create a well-documented repository
-3. Submit a pull request adding your plugin to `.claude-plugin/marketplace.json`
-
-## Support
-
-For issues or questions:
-- **General marketplace issues:** [Open an issue](https://github.com/andronics/claude-plugins/issues)
-- **Plugin-specific issues:** Check the individual plugin repository
-
 ## License
 
 MIT License - see individual plugin repositories for their specific licenses.
-
----
-
-**Maintained by:** Andronics Team (team@andronics.io)
