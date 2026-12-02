@@ -1,50 +1,33 @@
 # Andronics Claude Plugins
 
-A curated marketplace of high-quality Claude Code plugins for enhanced development workflows.
+A Claude Code plugin marketplace. Each plugin lives in its own directory under `plugins/`; the marketplace
+file is [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json).
 
-## Overview
+## Plugins
 
-This repository serves as the official Andronics Claude Code plugin marketplace, providing developers with specialized tools, agents, commands, and skills to supercharge their Claude Code experience.
+| Plugin | Directory | What it is |
+|---|---|---|
+| `adr` | [plugins/adr](plugins/adr) | Architectural Decision Records using Michael Nygard's template |
+| `css-pro` | [plugins/css-pro](plugins/css-pro) | Modern CSS development toolkit |
+| `typescript-pro` | [plugins/typescript-pro](plugins/typescript-pro) | End-to-end TypeScript toolkit: agents, commands, skills and hooks |
 
-## Available Plugins
+## Install
 
-### TypeScript Pro
-
-**`@andronics/claude-plugin-typescript-pro`**
-
-Comprehensive TypeScript development toolkit for Claude Code with specialized agents, commands, skills, and hooks covering the full development lifecycle.
-
-**Features:**
-- Specialized TypeScript development agents
-- Custom commands for common TypeScript workflows
-- Skills for type-checking, building, and testing
-- Hooks for automated development lifecycle management
-- Support for monorepo configurations and migrations
-
-**Installation:**
-```bash
-# Install via Claude Code
-claude-code plugin install andronics/claude-plugin-typescript-pro
-```
-
-**Repository:** [andronics/claude-plugin-typescript-pro](https://github.com/andronics/claude-plugin-typescript-pro)
-
-## Installing Plugins
-
-To use plugins from this marketplace, you need to have [Claude Code](https://claude.com/claude-code) installed.
-
-### Via Marketplace
+You need [Claude Code](https://claude.com/claude-code). Add the marketplace once, then install any plugin from it:
 
 ```bash
-claude-code plugin install andronics/claude-plugin-<plugin-name>
+claude plugin marketplace add andronics/claude-plugins
+claude plugin install adr@andronics
+claude plugin install css-pro@andronics
+claude plugin install typescript-pro@andronics
 ```
 
-### Manual Installation
+## History
 
-1. Clone the specific plugin repository
-2. Link the plugin to your Claude Code installation
-3. Restart Claude Code
+These plugins used to live in separate repositories (`claude-plugin-adr`, `claude-plugin-css-pro` and
+`claude-plugin-typescript-pro`). Their commit history was imported into the matching directory here.
 
-## License
+## Adding a plugin
 
-MIT License - see individual plugin repositories for their specific licenses.
+Create `plugins/<name>/` with a `.claude-plugin/plugin.json` whose `name` equals `<name>`, then add an entry with
+`"source": "./plugins/<name>"` to `marketplace.json`. Check it with `claude plugin validate .`.

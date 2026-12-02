@@ -10,26 +10,17 @@
     {
       "name": "adr",
       "description": "Architectural Decisions Records using Michael Nygard's template",
-      "source": {
-        "source": "github",
-        "repo": "andronics/claude-plugin-adr"
-      }
+      "source": "./plugins/adr"
     },
     {
       "name": "css-pro",
       "description": "Modern CSS Development Toolkit",
-      "source": {
-        "source": "github",
-        "repo": "andronics/claude-plugin-css-pro"
-      }
+      "source": "./plugins/css-pro"
     },
     {
       "name": "typescript-pro",
       "description": "End-to-end TypeScript Development Toolkit",
-      "source": {
-        "source": "github",
-        "repo": "andronics/claude-plugin-typescript-pro"
-      }
+      "source": "./plugins/typescript-pro"
     }
   ]
 }

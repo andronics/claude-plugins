@@ -359,7 +359,7 @@ MIT License - feel free to use and modify as needed.
 ## Support
 
 For issues, questions, or feedback:
-- Create an issue: https://github.com/andronics/claude-plugin-css-pro/issues
+- Create an issue: https://github.com/andronics/claude-plugins/issues
 - Check Claude Code documentation: https://docs.claude.com/claude-code
 
 ## Changelog

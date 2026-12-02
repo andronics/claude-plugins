@@ -22,12 +22,13 @@
     "productivity"
   ],
   "license": "MIT",
-  "homepage": "https://github.com/andronics/claude-plugin-typescript-pro#readme",
+  "homepage": "https://github.com/andronics/claude-plugins/tree/main/plugins/typescript-pro#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/andronics/claude-plugin-typescript-pro.git"
+    "url": "https://github.com/andronics/claude-plugins.git",
+    "directory": "plugins/typescript-pro"
   },
   "bugs": {
-    "url": "https://github.com/andronics/claude-plugin-typescript-pro/issues"
+    "url": "https://github.com/andronics/claude-plugins/issues"
   }
 }
