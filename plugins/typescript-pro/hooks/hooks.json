@@ -1,0 +1,54 @@
+{
+  "$schema": "https://docs.claude.com/schemas/hooks.json",
+  "PreToolUse": [
+    {
+      "matcher": "Write",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "#!/bin/bash\n# Pre-write hook: Check if writing TypeScript file\ninput=$(cat)\nfile_path=$(echo \"$input\" | jq -r '.tool_input.file_path // empty')\n\nif [[ \"$file_path\" =~ \\.(ts|tsx)$ ]]; then\n  echo \"📝 Writing TypeScript file: $file_path\"\n  # Could add validation here (syntax check, etc.)\nfi\n\n# Pass through the input unchanged\necho \"$input\""
+        }
+      ]
+    },
+    {
+      "matcher": "Edit",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "#!/bin/bash\n# Pre-edit hook: Validate TypeScript edit\ninput=$(cat)\nfile_path=$(echo \"$input\" | jq -r '.tool_input.file_path // empty')\n\nif [[ \"$file_path\" =~ \\.(ts|tsx)$ ]]; then\n  echo \"✏️  Editing TypeScript file: $file_path\"\nfi\n\necho \"$input\""
+        }
+      ]
+    }
+  ],
+  "PostToolUse": [
+    {
+      "matcher": "Write",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "#!/bin/bash\n# Post-write hook: Incremental type-check on TypeScript file changes\ninput=$(cat)\nfile_path=$(echo \"$input\" | jq -r '.tool_input.file_path // empty')\n\n# Only run type-check on .ts/.tsx files\nif [[ \"$file_path\" =~ \\.(ts|tsx)$ ]] && [[ -f \"$file_path\" ]]; then\n  echo \"\\n🔍 Running incremental type-check on $file_path...\"\n  \n  # Get directory containing the file\n  dir=$(dirname \"$file_path\")\n  \n  # Find nearest tsconfig.json\n  tsconfig=\"\"\n  current=\"$dir\"\n  while [[ \"$current\" != \"/\" ]]; do\n    if [[ -f \"$current/tsconfig.json\" ]]; then\n      tsconfig=\"$current/tsconfig.json\"\n      break\n    fi\n    current=$(dirname \"$current\")\n  done\n  \n  if [[ -n \"$tsconfig\" ]]; then\n    # Type-check just this file\n    if npx tsc --noEmit \"$file_path\" 2>&1 | head -20; then\n      echo \"✅ Type-check passed\"\n    else\n      echo \"⚠️  Type errors detected (showing first 20 lines)\"\n    fi\n  fi\nfi\n\necho \"$input\""
+        }
+      ]
+    },
+    {
+      "matcher": "Edit",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "#!/bin/bash\n# Post-edit hook: Incremental type-check on TypeScript file changes\ninput=$(cat)\nfile_path=$(echo \"$input\" | jq -r '.tool_input.file_path // empty')\n\n# Only run type-check on .ts/.tsx files\nif [[ \"$file_path\" =~ \\.(ts|tsx)$ ]] && [[ -f \"$file_path\" ]]; then\n  echo \"\\n🔍 Running incremental type-check on $file_path...\"\n  \n  # Find nearest tsconfig.json\n  tsconfig=\"\"\n  current=$(dirname \"$file_path\")\n  while [[ \"$current\" != \"/\" ]]; do\n    if [[ -f \"$current/tsconfig.json\" ]]; then\n      tsconfig=\"$current/tsconfig.json\"\n      break\n    fi\n    current=$(dirname \"$current\")\n  done\n  \n  if [[ -n \"$tsconfig\" ]]; then\n    # Type-check just this file\n    if npx tsc --noEmit \"$file_path\" 2>&1 | head -20; then\n      echo \"✅ Type-check passed\"\n    else\n      echo \"⚠️  Type errors detected (showing first 20 lines)\"\n    fi\n  fi\nfi\n\necho \"$input\""
+        }
+      ]
+    }
+  ],
+  "UserPromptSubmit": [
+    {
+      "matcher": "*",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "#!/bin/bash\n# User prompt submit hook: Detect test file mentions and auto-run tests\ninput=$(cat)\nprompt=$(echo \"$input\" | jq -r '.prompt // empty')\n\n# Check if user mentioned test files\nif echo \"$prompt\" | grep -qE '\\.(test|spec)\\.(ts|tsx|js|jsx)'; then\n  echo \"\\n🧪 Test file detected in prompt. Consider running tests with /ts-test\"\nfi\n\n# Check if user is asking about errors\nif echo \"$prompt\" | grep -qiE '(error|TS[0-9]{4}|type.*not.*assignable)'; then\n  echo \"\\n💡 TypeScript error detected. The error-explainer skill can help!\"\nfi\n\necho \"$input\""
+        }
+      ]
+    }
+  ]
+}
