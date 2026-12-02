@@ -1,0 +1,8 @@
+{
+  "name": "adr",
+  "version": "1.0.0",
+  "description": "Architecture Decision Records (ADR) plugin for documenting architectural decisions using Michael Nygard's template with sequential numbering, status tracking, and searchable index",
+  "author": {
+    "name": "Andronics Team"
+  }
+}
